@@ -26,7 +26,7 @@ services:
       DANGEROUSLY_SKIP_AUTH: "false"
       DEMO_MODE: "false"
 
-      MAIN_APP_URL: "${MAIN_APP_URL:-https://toadstone.peakpilots.in}"
+      MAIN_APP_URL: "${MAIN_APP_URL:-https://audit.peakpilots.in}"
 
       GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}"
       GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET:-}"
