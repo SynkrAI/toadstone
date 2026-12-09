@@ -35,9 +35,10 @@ def create_blueprint(login_required, secret_key_fn, base_url_fn=None):
                 os.environ.get('GOOGLE_CLIENT_SECRET', '').strip())
 
     def redirect_uri():
-        # Built from the request so it is right on localhost, on a LAN
-        # address and behind a proxy, without anyone configuring it twice.
-        return request.url_root.rstrip('/') + '/api/google/callback'
+        base_url = os.environ.get('MAIN_APP_URL', '').strip()
+        if not base_url:
+            base_url = request.url_root
+        return base_url.rstrip('/') + '/api/google/callback'
 
     def me():
         return session.get('user_id') or 0
