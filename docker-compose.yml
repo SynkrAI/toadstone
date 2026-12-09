@@ -22,7 +22,7 @@ services:
       SECRET_KEY: "${SECRET_KEY:?SECRET_KEY is required}"
 
       LOCAL_MODE: "false"
-      REGISTRATION_DISABLED: "${REGISTRATION_DISABLED:-false}"
+      REGISTRATION_DISABLED: "${REGISTRATION_DISABLED:-true}"
       DANGEROUSLY_SKIP_AUTH: "false"
       DEMO_MODE: "false"
 
@@ -43,7 +43,7 @@ services:
 
     command: >
       sh -c "
-      FLAGS='';
+      FLAGS='--disable-guest';
       if [ \"$$REGISTRATION_DISABLED\" = \"true\" ]; then
         FLAGS=\"$$FLAGS --disable-register\";
       fi;
